@@ -200,10 +200,13 @@
           </h2>
 
           <p>
-            Under regular arrivals, the model separates three different
-            questions: whether the full-strength path is stable on average,
-            whether it can keep up during a long degraded period, and whether
-            any full-strength backlog can form at all.
+            Under regular arrivals, the model reveals three distinct provisioning
+            boundaries: a <strong>mean-stability floor</strong>, which asks whether
+            the full-strength path can keep up on average; a
+            <strong>degraded-state local-stability boundary</strong>, which asks
+            whether backlog grows during a long difficult period; and a
+            <strong>no-backlog boundary</strong>, above which even consecutive
+            escalations cannot create queueing delay.
           </p>
 
           <div class="insight-box">
@@ -219,108 +222,137 @@
 
         <section>
 
-          <p class="eyebrow">RESULT</p>
+  <p class="eyebrow">RESULT</p>
 
-          <h2>
-            Burstiness changes the capacity required at the tail.
-          </h2>
+  <h2>
+    Burstiness changes the capacity required at the tail.
+  </h2>
 
-          <p>
-            At a fixed average escalation probability, stronger and more
-            persistent bursts push the required full-strength capability upward.
-            Across tested tail-violation targets from 10<sup>−4</sup> to 10<sup>−2</sup>,
-            the severe-persistent case requires about 1.9×–2.8× the capability
-            of iid escalation.
-          </p>
+  <p>
+    At the same average escalation probability, stronger and more
+    persistent bursts push the required full-strength capability upward.
+    Across tested tail-violation targets from 10<sup>−4</sup> to
+    10<sup>−2</sup>, the severe-persistent case requires about
+    <strong>1.9×–2.8×</strong> the capability of iid escalation.
+  </p>
 
-          <figure class="research-figure">
-            <img
-              src="assets/burst-aware/epsilon-sensitivity.png"
-              alt="Tail-target sensitivity showing full-strength capability for iid and severe persistent escalation"
-            >
-            <figcaption>
-              The burstiness penalty is robust in direction, but its exact
-              magnitude depends on the tail-latency target rather than being
-              one universal multiplier.
-            </figcaption>
-          </figure>
+  <div class="insight-box">
+    <span>Core result</span>
 
-        </section>
+    <p>
+      Average escalation frequency alone is not enough for provisioning:
+      temporal concentration can substantially increase the capacity
+      required to satisfy the same tail-latency constraint.
+    </p>
+  </div>
 
+  <figure class="research-figure">
+    <img
+      src="assets/burst-aware/epsilon-sensitivity.png"
+      alt="Tail-target sensitivity showing full-strength capability for iid and severe persistent escalation"
+    >
 
-        <section>
+    <figcaption>
+      The burstiness penalty is robust in direction, but its exact
+      magnitude depends on the tail-latency target rather than being
+      one universal multiplier.
+    </figcaption>
+  </figure>
 
-          <p class="eyebrow">WHAT CHANGED WITH ROBUSTNESS TESTS</p>
-
-          <h2>
-            Provisioning is robust; co-design is more model-dependent.
-          </h2>
-
-          <p>
-            An early version of the model suggested that severe persistent
-            degradation could make additional fast-path processing almost
-            useless. A later robustness test showed that this conclusion depends
-            on how degraded requests respond to fast-path effort: when they
-            remain responsive, the flattening largely disappears.
-          </p>
-
-          <p>
-            That negative result narrowed the paper's claim. Temporal
-            concentration robustly changes full-strength provisioning, while
-            the best balance between fast-path effort and full-strength
-            capability depends on the physical protection mechanism.
-          </p>
-
-        </section>
-
+</section>
 
         <section>
 
-          <p class="eyebrow">REPRODUCIBILITY</p>
+  <p class="eyebrow">ROBUSTNESS TESTS</p>
 
-          <h2>
-            The simulations are designed to be rerun.
-          </h2>
+  <h2>
+    The provisioning result is robust; the co-design result is not universal.
+  </h2>
 
-          <p>
-            The public code package includes the queue simulator, analytical
-            helpers, validation checks, parameter sweeps, figure-generation
-            scripts, and the exact CSV outputs used for the current manuscript.
-          </p>
+  <p>
+    The original severity model uses an extreme degraded state in which,
+    at maximum severity, every degraded request escalates. Under that
+    assumption, additional fast-path effort has little effect during
+    degraded periods, producing an almost flat severe-persistent
+    co-design frontier.
+  </p>
 
-          <a
-            class="primary-link"
-            href="https://github.com/gzhangg/burst-aware-provisioning"
-            target="_blank"
-            rel="noopener"
-          >
-            Explore the code repository →
-          </a>
+  <p>
+    I therefore tested an alternative model in which degraded requests
+    remain responsive to additional fast-path effort. In that case, the
+    flattening largely disappears.
+  </p>
 
-        </section>
+  <div class="insight-box">
+    <span>What survived the robustness test</span>
 
+    <p>
+      Burstiness robustly changes the full-strength capability required
+      to meet a tail-latency constraint, but it does not by itself imply
+      that additional fast-path processing becomes ineffective.
+    </p>
+  </div>
+
+</section>
+
+        <section>
+
+  <p class="eyebrow">REPRODUCIBILITY</p>
+
+  <h2>
+    The analysis can be rerun from the public code and archived outputs.
+  </h2>
+
+  <p>
+    The public repository includes the queue simulator, analytical helpers,
+    validation checks, parameter sweeps, figure-generation scripts, and the
+    archived CSV outputs used for the current manuscript.
+  </p>
+
+  <p>
+    The code is organized so that the main experiments can be rerun from a
+    single pipeline, while the archived outputs make it possible to reproduce
+    the manuscript figures without repeating the full Monte Carlo simulations.
+  </p>
+
+  <a
+    class="primary-link"
+    href="https://github.com/gzhangg/burst-aware-provisioning"
+    target="_blank"
+    rel="noopener"
+  >
+    Explore the code repository →
+  </a>
+
+</section>
 
         <section class="next-project">
 
-          <p class="eyebrow">RESEARCH TRAJECTORY</p>
+  <p class="eyebrow">RESEARCH TRAJECTORY</p>
 
-          <h2>
-            From moving rare work off-path to provisioning it correctly.
-          </h2>
+  <h2>
+    From moving rare work off-path to provisioning it correctly.
+  </h2>
 
-          <p>
-            Green-Light Security asked how expensive corrective work could be
-            kept off the common path. Burst-Aware Provisioning asks what happens
-            next: how should the fallback path be designed when rare work is
-            temporally concentrated?
-          </p>
+  <p>
+    Green-Light Security asked whether expensive corrective work could be
+    moved off the common path. Burst-Aware Provisioning follows the next
+    systems question: once fallback processing is rare and conditional,
+    how should that resource be provisioned when difficult requests become
+    temporally concentrated?
+  </p>
 
-          <a href="green-light.html">
-            ← Green-Light Security
-          </a>
+  <p>
+    Together, the two projects examine different parts of the same design
+    problem: how to keep the common case efficient without ignoring the
+    rare events that determine reliability and tail behavior.
+  </p>
 
-        </section>
+  <a href="green-light.html">
+    ← Green-Light Security
+  </a>
 
+</section>
       </div>
 
     </section>
