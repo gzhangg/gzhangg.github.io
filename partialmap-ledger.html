@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>PartialMap Ledger | Gianna Zhang</title>
+
+  <meta
+    name="description"
+    content="PartialMap Ledger: When Mathematical Agents May Reuse Tool Receipts — research by Gianna Zhang."
+  >
+
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="name" href="/">Gianna Zhang</a>
+
+      <nav>
+        <a href="/#research">Research</a>
+        <a href="/#about">About</a>
+        <a href="https://github.com/gzhangg" target="_blank" rel="noopener">
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+
+    <section class="project-hero">
+
+      <div class="project-hero-inner">
+
+        <a class="back-link" href="/#research">
+          ← Research
+        </a>
+
+        <p class="eyebrow">
+          2026 · MATHEMATICAL AGENTS · TOOL USE · ALGEBRA
+        </p>
+
+        <h1>
+          PartialMap Ledger
+          <span>When Mathematical Agents May Reuse Tool Receipts</span>
+        </h1>
+
+        <p class="project-deck">
+          What information must a mathematical agent preserve from earlier
+          tool calls so that later reuse remains logically justified?
+        </p>
+
+        <div class="project-actions">
+
+          <a
+            class="button-primary"
+            href="assets/partialmap-ledger/PartialMap_Ledger_When_Mathematical_Agents_May_Reuse_Tool_Receipts.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            Read the paper
+          </a>
+
+          <a
+            class="button-secondary"
+            href="https://github.com/gzhangg/partialmap-ledger"
+            target="_blank"
+            rel="noopener"
+          >
+            View repository
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="project-detail">
+
+      <aside class="project-sidebar">
+
+        <div class="sidebar-item">
+          <span>Year</span>
+          <p>2026</p>
+        </div>
+
+        <div class="sidebar-item">
+          <span>Venue</span>
+          <p>
+            NeurIPS 2026<br>
+            Workshop on Mathematical Reasoning and AI
+          </p>
+        </div>
+
+        <div class="sidebar-item">
+          <span>Methods</span>
+          <p>
+            Algebraic modeling<br>
+            Module theory<br>
+            Exact decision tests<br>
+            Controlled simulation
+          </p>
+        </div>
+
+        <div class="sidebar-item">
+          <span>Core decisions</span>
+          <p>
+            Accept a receipt<br>
+            Merge histories<br>
+            Release invertibility
+          </p>
+        </div>
+
+      </aside>
+
+
+      <div class="project-body">
+
+        <section>
+
+          <p class="eyebrow">THE QUESTION</p>
+
+          <h2>
+            When is a cached tool result safe to reuse?
+          </h2>
+
+          <p>
+            Mathematical agents often reuse outputs from earlier tool calls.
+            Keeping the full transcript is safe but can be redundant; compressing
+            that history is attractive, but it can discard relationships needed
+            to justify what the agent does next.
+          </p>
+
+          <p>
+            This project studies that problem in a deliberately transparent
+            setting where a truthful tool implements one fixed but unknown linear
+            map and each call returns an input-output receipt.
+          </p>
+
+          <div class="insight-box">
+            <span>Research question</span>
+            <p>
+              What information must an agent preserve from earlier tool calls
+              so that later receipt acceptance, history merging, and stronger
+              logical claims remain justified?
+            </p>
+          </div>
+
+        </section>
+
+
+        <section>
+
+          <p class="eyebrow">THE LEDGER</p>
+
+          <h2>
+            Preserve the partial rule, not just isolated answers.
+          </h2>
+
+          <p>
+            The queried inputs span a module <strong>X<sub>H</sub></strong>.
+            Because all receipts come from one linear rule, their outputs
+            determine a partial input-to-output map
+            <strong>φ<sub>H</sub></strong> on that span. The pair
+            <strong>(X<sub>H</sub>, φ<sub>H</sub>)</strong> is the
+            <strong>PartialMap Ledger</strong>.
+          </p>
+
+          <p>
+            The key distinction is relational: individually correct outputs are
+            not, by themselves, the reusable state. What matters is the rule
+            those outputs collectively impose.
+          </p>
+
+          <figure class="research-figure">
+            <img
+              src="assets/partialmap-ledger/partialmap-ledger-concept.png"
+              alt="Two truthful receipt histories with the same queried inputs but different outputs"
+            >
+            <figcaption>
+              The same queried inputs can support different safe conclusions.
+              An input-only summary treats the two histories alike; the ledger
+              preserves how those inputs map to outputs.
+            </figcaption>
+          </figure>
+
+        </section>
+
+
+        <section>
+
+          <p class="eyebrow">MAIN THEOREM</p>
+
+          <h2>
+            One state supports three exact decisions.
+          </h2>
+
+          <p>
+            The paper separates three forms of later authority:
+            <strong>acceptance</strong>, asking whether a proposed receipt is
+            compatible with some completion of the history;
+            <strong>merge</strong>, asking whether two histories admit one
+            shared completion; and <strong>release</strong>, asking whether
+            every completion is invertible.
+          </p>
+
+          <div class="insight-box">
+            <span>Exact residual state</span>
+            <p>
+              Two reachable histories have identical acceptance decisions for
+              every admissible future receipt if and only if their PartialMap
+              Ledger states are equal. Any two unequal ledger states can be
+              separated by a single admissible future receipt.
+            </p>
+          </div>
+
+          <p>
+            Merge has its own exact overlap test. Universal invertibility
+            release is more surprising: it depends only on whether the history
+            covers the socle and on the induced map there. A stronger logical
+            permission can therefore require less retained information than
+            exact future-receipt acceptance.
+          </p>
+
+        </section>
+
+
+        <section>
+
+          <p class="eyebrow">CONTROLLED ILLUSTRATION</p>
+
+          <h2>
+            Lossy summaries make different kinds of mistakes.
+          </h2>
+
+          <p>
+            A controlled study evaluates 3,120 held-out actions across four
+            modular families. Transcript replay and the PartialMap Ledger agree
+            with the exact labels on every tested action. The declared
+            input-only, recency-cache, and hash-sketch policy–decoder pairs
+            make both <strong>false allows</strong> and
+            <strong>false blocks</strong>.
+          </p>
+
+          <p>
+            The experiment is intentionally illustrative rather than a proof
+            of the theorem or an information-theoretic lower bound on every
+            possible compressed summary.
+          </p>
+
+          <figure class="research-figure">
+            <img
+              src="assets/partialmap-ledger/summary-errors.png"
+              alt="False allow and false block rates for several lossy summary policies"
+            >
+            <figcaption>
+              Different lossy summaries discard different relationships.
+              Replay and the PartialMap Ledger agree with the exact labels on
+              all 3,120 held-out actions.
+            </figcaption>
+          </figure>
+
+        </section>
+
+
+        <section>
+
+          <p class="eyebrow">WHY IT MATTERS</p>
+
+          <h2>
+            Correct outputs and justified actions are not the same thing.
+          </h2>
+
+          <p>
+            In a mathematical reasoning workflow, an agent may reuse a cached
+            answer, combine evidence from two branches, or promote local
+            evidence into a stronger global claim. The theorem shows, in a
+            setting where necessity can be characterized exactly, that
+            preserving true outputs is different from preserving the relational
+            authority those outputs confer on later actions.
+          </p>
+
+          <div class="insight-box">
+            <span>Design principle</span>
+            <p>
+              Compressing tool history should preserve the relationships needed
+              by future decisions—not merely a collection of individually true
+              answers.
+            </p>
+          </div>
+
+        </section>
+
+
+        <section>
+
+          <p class="eyebrow">SCOPE</p>
+
+          <h2>
+            A narrow model chosen so the reuse boundary can be proved exactly.
+          </h2>
+
+          <p>
+            The current result assumes one fixed truthful linear map on a finite
+            free modular space. It does not claim that every compression fails,
+            that the learned-baseline errors are universal lower bounds, or that
+            the theorem directly models generic language models or deployed
+            theorem provers.
+          </p>
+
+          <p>
+            The purpose of the model is narrower: to isolate a decision
+            principle in a setting where both necessity and sufficiency can be
+            proved.
+          </p>
+
+        </section>
+
+
+        <section>
+
+          <p class="eyebrow">PAPER &amp; REPOSITORY</p>
+
+          <h2>
+            Theory, proof details, and experimental documentation.
+          </h2>
+
+          <p>
+            The public repository contains the workshop paper, a theorem
+            summary, implementation notes for the ledger representation
+            described in the paper, and documentation of the controlled study.
+          </p>
+
+          <a
+            class="primary-link"
+            href="https://github.com/gzhangg/partialmap-ledger"
+            target="_blank"
+            rel="noopener"
+          >
+            Explore the repository →
+          </a>
+
+        </section>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer>
+
+    <p>© 2026 Gianna Zhang</p>
+
+    <a
+      href="https://github.com/gzhangg"
+      target="_blank"
+      rel="noopener"
+    >
+      github.com/gzhangg
+    </a>
+
+  </footer>
+
+</body>
+</html>
