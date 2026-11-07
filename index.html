@@ -11,7 +11,7 @@
     content="Gianna Zhang's research in computer systems, reliability, and AI infrastructure."
   >
 
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 
 <body>
@@ -33,7 +33,6 @@
 
   <main>
 
-    <!-- HERO -->
     <section class="hero">
       <div class="hero-inner">
 
@@ -47,7 +46,7 @@
         <p class="hero-text">
           I study how computing systems can maintain strong protection
           without paying its full cost on every operation — and how rare,
-          expensive recovery events reshape system design when they become
+          expensive fallback events reshape system design when they become
           concentrated in time.
         </p>
 
@@ -59,17 +58,16 @@
     </section>
 
 
-    <!-- RESEARCH TRAJECTORY -->
     <section class="trajectory" id="research">
 
       <div class="section-heading">
         <p class="eyebrow">RESEARCH TRAJECTORY</p>
-        <h2>From rare recovery to burst-aware recovery.</h2>
+        <h2>From rare recovery to burst-aware provisioning.</h2>
 
         <p>
           My work began with a systems question: if expensive protection is
           needed only rarely, can it be moved off the common path? That led
-          naturally to a second question: once recovery is rare and
+          naturally to a second question: once fallback work is rare and
           conditional, is its average frequency enough to provision the
           system?
         </p>
@@ -93,7 +91,6 @@
       </div>
 
 
-      <!-- PROJECT 1 -->
       <article class="project">
 
         <div class="project-number">01</div>
@@ -128,24 +125,24 @@
           </div>
 
           <div class="project-links">
-  <a href="green-light.html">Project page →</a>
+            <a href="green-light.html">Project page →</a>
 
-  <a
-    href="assets/green-light/Green_Light_Security_for_AI_Computing.pdf"
-    target="_blank"
-    rel="noopener"
-  >
-    Paper PDF ↗
-  </a>
+            <a
+              href="assets/green-light/Green_Light_Security_for_AI_Computing.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              Paper PDF ↗
+            </a>
 
-  <a
-    href="https://github.com/gzhangg/green-light-security"
-    target="_blank"
-    rel="noopener"
-  >
-    Code ↗
-  </a>
-</div>
+            <a
+              href="https://github.com/gzhangg/green-light-security"
+              target="_blank"
+              rel="noopener"
+            >
+              Code ↗
+            </a>
+          </div>
 
         </div>
 
@@ -155,14 +152,13 @@
       <div class="research-bridge">
         <p>
           <span>The question that followed:</span>
-          If strong recovery is rare on average, what happens when those
-          rare requests arrive together?
+          If full-strength processing is rare on average, what happens when
+          difficult requests arrive together?
         </p>
         <div class="bridge-arrow">↓</div>
       </div>
 
 
-      <!-- PROJECT 2 -->
       <article class="project">
 
         <div class="project-number">02</div>
@@ -171,39 +167,55 @@
 
           <div class="project-meta">
             <span>2026</span>
-            <span>Queueing Theory · Simulation · Systems Co-Design</span>
+            <span>Queueing · Simulation · Tail-Latency Provisioning</span>
           </div>
 
           <h3>
             Burst-Aware Provisioning for Progressive Protection
-            Under Tail-Latency SLOs
+            Under Tail-Latency Constraints
           </h3>
 
           <p class="project-subtitle">
-            A tail-latency co-design study.
+            How temporal concentration changes the capacity required by a
+            progressive-protection system.
           </p>
 
           <p>
-            This work studies progressive protection when expensive fallback
-            requests are rare but temporally correlated. A mean-preserving
-            burst model separates how often escalation occurs from how it is
-            distributed in time, connecting analytical queue-tail theory with
-            finite-SLO simulation and system co-design.
+            This work studies systems in which most operations complete on a
+            low-latency fast path while difficult cases escalate to slower
+            full-strength processing. A mean-preserving burst model separates
+            average escalation frequency from temporal concentration, making it
+            possible to study burstiness without simultaneously increasing
+            average fallback load.
           </p>
 
           <div class="project-result">
             <span class="result-label">Core result</span>
             <p>
-              At the same mean escalation probability, severe persistent
-              burstiness can more than double the full-strength capability
-              required to satisfy the same tail-latency SLO.
+              At the same average escalation probability, severe persistent
+              burstiness requires about 1.9×–2.8× the full-strength capability
+              of iid escalation across the tested tail-latency targets.
             </p>
           </div>
 
           <div class="project-links">
             <a href="burst-aware.html">Project page →</a>
-            <a href="#" class="muted-link">Paper PDF — coming next</a>
-            <a href="#" class="muted-link">Code — coming next</a>
+
+            <a
+              href="assets/burst-aware/Burst_Aware_Provisioning_Tail_Latency.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              Paper PDF ↗
+            </a>
+
+            <a
+              href="https://github.com/gzhangg/burst-aware-provisioning"
+              target="_blank"
+              rel="noopener"
+            >
+              Code ↗
+            </a>
           </div>
 
         </div>
@@ -213,7 +225,6 @@
     </section>
 
 
-    <!-- ABOUT -->
     <section class="about" id="about">
 
       <div>
