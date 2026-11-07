@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Burst-Aware Provisioning | Gianna Zhang</title>
+
+  <meta
+    name="description"
+    content="Burst-Aware Provisioning for Progressive Protection Under Tail-Latency Constraints — research by Gianna Zhang."
+  >
+
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+
+<body>
+
+  <header class="site-header">
+    <div class="nav-container">
+      <a class="name" href="/">Gianna Zhang</a>
+
+      <nav>
+        <a href="/#research">Research</a>
+        <a href="/#about">About</a>
+        <a
+          href="https://github.com/gzhangg"
+          target="_blank"
+          rel="noopener"
+        >
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+
+  <main>
+
+    <section class="project-hero">
+
+      <div class="project-hero-inner">
+
+        <a class="back-link" href="/#research">
+          ← Research
+        </a>
+
+        <p class="eyebrow">
+          2026 · QUEUEING · SIMULATION · TAIL-LATENCY PROVISIONING
+        </p>
+
+        <h1>
+          Burst-Aware Provisioning
+          <span>for Progressive Protection</span>
+        </h1>
+
+        <p class="project-deck">
+          How temporal concentration changes the capacity required by
+          progressive-protection systems under tail-latency constraints.
+        </p>
+
+        <div class="project-actions">
+
+          <a
+            class="button-primary"
+            href="assets/burst-aware/Burst_Aware_Provisioning_Tail_Latency.pdf"
+            target="_blank"
+            rel="noopener"
+          >
+            Read the paper
+          </a>
+
+          <a
+            class="button-secondary"
+            href="https://github.com/gzhangg/burst-aware-provisioning"
+            target="_blank"
+            rel="noopener"
+          >
+            View code on GitHub
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <section class="project-detail">
+
+      <aside class="project-sidebar">
+
+        <div class="sidebar-item">
+          <span>Year</span>
+          <p>2026</p>
+        </div>
+
+        <div class="sidebar-item">
+          <span>Methods</span>
+          <p>
+            Queueing model<br>
+            Probability<br>
+            Monte Carlo simulation<br>
+            Sensitivity analysis
+          </p>
+        </div>
+
+        <div class="sidebar-item">
+          <span>Core variables</span>
+          <p>
+            Burst severity<br>
+            Burst persistence<br>
+            Escalation probability<br>
+            Full-strength capability
+          </p>
+        </div>
+
+        <div class="sidebar-item">
+          <span>Scope</span>
+          <p>
+            Memory<br>
+            Storage<br>
+            Data transfer
+          </p>
+        </div>
+
+      </aside>
+
+
+      <div class="project-body">
+
+        <section>
+
+          <p class="eyebrow">THE QUESTION</p>
+
+          <h2>
+            Is average escalation frequency enough to provision
+            a progressive-protection system?
+          </h2>
+
+          <p>
+            Progressive protection keeps most data operations on a low-latency
+            fast path and sends only difficult cases to slower, full-strength
+            processing. This can reduce common-case overhead, but it creates a
+            second systems problem: difficult cases may occur close together.
+          </p>
+
+          <p>
+            Two systems can therefore generate the same amount of full-strength
+            work on average yet experience very different queue buildup and tail
+            latency. This project asks how much full-strength capability is
+            needed when escalations occur in bursts rather than independently.
+          </p>
+
+        </section>
+
+
+        <section>
+
+          <p class="eyebrow">THE MODEL</p>
+
+          <h2>
+            Separate average load from temporal concentration.
+          </h2>
+
+          <p>
+            I developed a two-state nominal/degraded model that changes burst
+            severity and persistence while preserving the same long-run
+            escalation probability. That makes it possible to isolate the
+            effect of temporal concentration instead of confounding burstiness
+            with a larger average workload.
+          </p>
+
+          <figure class="research-figure">
+            <img
+              src="assets/burst-aware/progressive-protection.png"
+              alt="Progressive protection architecture showing a fast path and a slower full-strength path"
+            >
+            <figcaption>
+              Progressive protection keeps most operations on a fast path,
+              while difficult cases escalate to slower full-strength processing.
+              Temporal clustering can create backlog even when average escalation
+              frequency is unchanged.
+            </figcaption>
+          </figure>
+
+        </section>
+
+
+        <section>
+
+          <p class="eyebrow">ANALYTICAL STRUCTURE</p>
+
+          <h2>
+            Three boundaries organize the provisioning problem.
+          </h2>
+
+          <p>
+            Under regular arrivals, the model separates three different
+            questions: whether the full-strength path is stable on average,
+            whether it can keep up during a long degraded period, and whether
+            any full-strength backlog can form at all.
+          </p>
+
+          <div class="insight-box">
+            <span>Why this matters</span>
+            <p>
+              A system can be stable on average and still build large temporary
+              backlogs during persistent difficult periods.
+            </p>
+          </div>
+
+        </section>
+
+
+        <section>
+
+          <p class="eyebrow">RESULT</p>
+
+          <h2>
+            Burstiness changes the capacity required at the tail.
+          </h2>
+
+          <p>
+            At a fixed average escalation probability, stronger and more
+            persistent bursts push the required full-strength capability upward.
+            Across tested tail-violation targets from \(10^{-4}\) to \(10^{-2}\),
+            the severe-persistent case requires about 1.9×–2.8× the capability
+            of iid escalation.
+          </p>
+
+          <figure class="research-figure">
+            <img
+              src="assets/burst-aware/epsilon-sensitivity.png"
+              alt="Tail-target sensitivity showing full-strength capability for iid and severe persistent escalation"
+            >
+            <figcaption>
+              The burstiness penalty is robust in direction, but its exact
+              magnitude depends on the tail-latency target rather than being
+              one universal multiplier.
+            </figcaption>
+          </figure>
+
+        </section>
+
+
+        <section>
+
+          <p class="eyebrow">WHAT CHANGED WITH ROBUSTNESS TESTS</p>
+
+          <h2>
+            Provisioning is robust; co-design is more model-dependent.
+          </h2>
+
+          <p>
+            An early version of the model suggested that severe persistent
+            degradation could make additional fast-path processing almost
+            useless. A later robustness test showed that this conclusion depends
+            on how degraded requests respond to fast-path effort: when they
+            remain responsive, the flattening largely disappears.
+          </p>
+
+          <p>
+            That negative result narrowed the paper's claim. Temporal
+            concentration robustly changes full-strength provisioning, while
+            the best balance between fast-path effort and full-strength
+            capability depends on the physical protection mechanism.
+          </p>
+
+        </section>
+
+
+        <section>
+
+          <p class="eyebrow">REPRODUCIBILITY</p>
+
+          <h2>
+            The simulations are designed to be rerun.
+          </h2>
+
+          <p>
+            The public code package includes the queue simulator, analytical
+            helpers, validation checks, parameter sweeps, figure-generation
+            scripts, and the exact CSV outputs used for the current manuscript.
+          </p>
+
+          <a
+            class="primary-link"
+            href="https://github.com/gzhangg/burst-aware-provisioning"
+            target="_blank"
+            rel="noopener"
+          >
+            Explore the code repository →
+          </a>
+
+        </section>
+
+
+        <section class="next-project">
+
+          <p class="eyebrow">RESEARCH TRAJECTORY</p>
+
+          <h2>
+            From moving rare work off-path to provisioning it correctly.
+          </h2>
+
+          <p>
+            Green-Light Security asked how expensive corrective work could be
+            kept off the common path. Burst-Aware Provisioning asks what happens
+            next: how should the fallback path be designed when rare work is
+            temporally concentrated?
+          </p>
+
+          <a href="green-light.html">
+            ← Green-Light Security
+          </a>
+
+        </section>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <footer>
+
+    <p>© 2026 Gianna Zhang</p>
+
+    <a
+      href="https://github.com/gzhangg"
+      target="_blank"
+      rel="noopener"
+    >
+      github.com/gzhangg
+    </a>
+
+  </footer>
+
+</body>
+</html>
