@@ -8,7 +8,7 @@
 
   <meta
     name="description"
-    content="Gianna Zhang's research in computer systems, reliability, and AI infrastructure."
+    content="Gianna Zhang's research in reliable computer systems, mathematical modeling, and mathematical agents."
   >
 
   <link rel="stylesheet" href="style.css?v=3">
@@ -33,21 +33,22 @@
 
   <main>
 
+    <!-- HERO -->
     <section class="hero">
       <div class="hero-inner">
 
-        <p class="eyebrow">COMPUTER SYSTEMS · RELIABILITY · AI INFRASTRUCTURE</p>
+        <p class="eyebrow">COMPUTER SYSTEMS · RELIABILITY · MATHEMATICAL REASONING</p>
 
         <h1>
-          Designing protection systems
-          <span>for the common case and the tail.</span>
+          Reliability across
+          <span>systems and mathematical agents.</span>
         </h1>
 
         <p class="hero-text">
-          I study how computing systems can maintain strong protection
-          without paying its full cost on every operation — and how rare,
-          expensive fallback events reshape system design when they become
-          concentrated in time.
+          I work across two research directions: reliable computer systems,
+          where I study protection architectures and tail-latency provisioning;
+          and mathematical agents, where I study what information must be
+          preserved from earlier tool use so that later actions remain justified.
         </p>
 
         <a class="primary-link" href="#research">
@@ -58,18 +59,20 @@
     </section>
 
 
+    <!-- RESEARCH DIRECTION 1 -->
     <section class="trajectory" id="research">
 
       <div class="section-heading">
-        <p class="eyebrow">RESEARCH TRAJECTORY</p>
-        <h2>From rare recovery to burst-aware provisioning.</h2>
+        <p class="eyebrow">SYSTEMS &amp; RELIABILITY</p>
+
+        <h2>
+          Designing protection systems for the common case and the tail.
+        </h2>
 
         <p>
-          My work began with a systems question: if expensive protection is
-          needed only rarely, can it be moved off the common path? That led
-          naturally to a second question: once fallback work is rare and
-          conditional, is its average frequency enough to provision the
-          system?
+          My systems work asks how strong protection can remain efficient when
+          expensive corrective actions are needed only rarely—and how those rare
+          actions should be provisioned when they become concentrated in time.
         </p>
       </div>
 
@@ -91,6 +94,7 @@
       </div>
 
 
+      <!-- PROJECT 1 -->
       <article class="project">
 
         <div class="project-number">01</div>
@@ -159,6 +163,7 @@
       </div>
 
 
+      <!-- PROJECT 2 -->
       <article class="project">
 
         <div class="project-number">02</div>
@@ -225,6 +230,107 @@
     </section>
 
 
+    <!-- RESEARCH DIRECTION 2 -->
+    <section
+      class="trajectory"
+      aria-labelledby="mathematical-agents-heading"
+      style="border-top: 1px solid var(--line);"
+    >
+
+      <div class="section-heading">
+
+        <p class="eyebrow">MATHEMATICAL AGENTS</p>
+
+        <h2 id="mathematical-agents-heading">
+          What must an agent remember to justify what it does next?
+        </h2>
+
+        <p>
+          A separate line of my research studies reliable reasoning and tool use
+          in mathematical agents. Rather than focusing on system provisioning,
+          this work asks what information an agent must preserve from earlier
+          interactions so that later actions remain logically justified.
+        </p>
+
+      </div>
+
+
+      <!-- PROJECT 3 -->
+      <article class="project">
+
+        <div class="project-number">03</div>
+
+        <div class="project-content">
+
+          <div class="project-meta">
+            <span>2026</span>
+            <span>Mathematical Agents · Tool Use · Algebra</span>
+          </div>
+
+          <h3>
+            PartialMap Ledger: When Mathematical Agents May Reuse Tool Receipts
+          </h3>
+
+          <p class="project-subtitle">
+            What must an agent remember from earlier tool calls to justify
+            what it does next?
+          </p>
+
+          <p>
+            Mathematical agents often reuse outputs from earlier tool calls,
+            but compressing that history can discard relationships needed to
+            justify later actions. This work introduces the
+            <strong>PartialMap Ledger</strong>, an exact algebraic memory state
+            for a controlled linear-tool setting, and characterizes when an
+            agent may safely accept a new receipt, merge histories, or certify
+            invertibility.
+          </p>
+
+          <div class="project-result">
+            <span class="result-label">Core result</span>
+            <p>
+              Preserving individually correct answers is not enough. For exact
+              future receipt acceptance, an agent must preserve the partial
+              input-to-output rule implied by its history; any two unequal
+              ledger states can be distinguished by a single admissible
+              future receipt.
+            </p>
+          </div>
+
+          <div class="project-meta">
+            <span>
+              NeurIPS 2026 Workshop on Mathematical Reasoning and AI
+            </span>
+          </div>
+
+          <div class="project-links">
+            <a href="partialmap-ledger.html">Project page →</a>
+
+            <a
+              href="assets/partialmap-ledger/PartialMap_Ledger_When_Mathematical_Agents_May_Reuse_Tool_Receipts.pdf"
+              target="_blank"
+              rel="noopener"
+            >
+              Paper PDF ↗
+            </a>
+
+            <a
+              href="https://github.com/gzhangg/partialmap-ledger"
+              target="_blank"
+              rel="noopener"
+            >
+              Repository ↗
+            </a>
+          </div>
+
+        </div>
+
+      </article>
+
+    </section>
+
+
+    <!-- ABOUT -->
     <section class="about" id="about">
 
       <div>
@@ -234,16 +340,16 @@
 
       <div class="about-text">
         <p>
-          I am a student researcher interested in computer systems,
-          reliability, mathematical modeling, and AI infrastructure.
-          I am particularly interested in systems where average-case
-          efficiency and rare-event behavior lead to different design
-          decisions.
+          I am a student researcher interested in reliable computer systems,
+          mathematical modeling, and mathematical reasoning with AI. My work
+          spans protection architectures and tail-latency provisioning, as well
+          as algebraic questions about how mathematical agents reuse information
+          from external tools.
         </p>
 
         <p>
           This site documents my research projects, papers,
-          experimental artifacts, and reproducible code.
+          experimental artifacts, and public research repositories.
         </p>
       </div>
 
