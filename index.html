@@ -11,7 +11,7 @@
     content="Gianna Zhang's research in reliable computer systems, mathematical modeling, and mathematical agents."
   >
 
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -117,7 +117,7 @@
             case. Lightweight integrity verification remains continuously
             in-path, while expensive reliability correction is invoked only
             when needed. The project combines analytical modeling,
-            simulation, and a Raspberry Pi–ESP32 hardware prototype.
+            simulation, and a Raspberry Pi–ESP32 prototype that emulates the tiered protection flow.
           </p>
 
           <div class="project-result">
@@ -191,7 +191,7 @@
             full-strength processing. A mean-preserving burst model separates
             average escalation frequency from temporal concentration, making it
             possible to study burstiness without simultaneously increasing
-            average fallback load.
+            average fallback load. The study also explores conditional concurrency: starting selected fallback operations before preliminary protection finishes.
           </p>
 
           <div class="project-result">
@@ -199,7 +199,7 @@
             <p>
               At the same average escalation probability, severe persistent
               burstiness requires about 1.9×–2.8× the full-strength capability
-              of iid escalation across the tested tail-latency targets.
+              of independent escalation across the tested tail-latency targets in the synthetic regular-arrival model.
             </p>
           </div>
 
@@ -281,9 +281,7 @@
             but compressing that history can discard relationships needed to
             justify later actions. This work introduces the
             <strong>PartialMap Ledger</strong>, an exact algebraic memory state
-            for a controlled linear-tool setting, and characterizes when an
-            agent may safely accept a new receipt, merge histories, or certify
-            invertibility.
+            for a controlled linear-tool setting, and characterizes when a proposed receipt is consistent with prior evidence, two histories admit a shared completion, or every consistent map is invertible.
           </p>
 
           <div class="project-result">
@@ -293,7 +291,7 @@
               future receipt acceptance, an agent must preserve the partial
               input-to-output rule implied by its history; any two unequal
               ledger states can be distinguished by a single admissible
-              future receipt.
+              future receipt. In this setting, certifying universal invertibility can require less information than exact receipt acceptance.
             </p>
           </div>
 

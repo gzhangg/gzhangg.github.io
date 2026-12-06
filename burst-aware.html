@@ -11,7 +11,7 @@
     content="Burst-Aware Provisioning for Progressive Protection Under Tail-Latency Constraints — research by Gianna Zhang."
   >
 
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -55,7 +55,7 @@
         </h1>
 
         <p class="project-deck">
-          How bursty difficult cases change the full-strength processing capability required to meet a tail-latency constraint—even when average escalation frequency stays the same.
+          How the timing of difficult requests changes the processing capacity needed to meet a tail-latency target, and when overlapping protection stages might help.
         </p>
 
         <div class="project-actions">
@@ -168,7 +168,7 @@
             <p>
               How much full-strength capability is needed when difficult cases
               arrive in bursts rather than independently, even if their average
-              frequency is unchanged?
+              frequency is unchanged? Can selected early recovery work help reduce the required capacity?
             </p>
           </div>
 
@@ -206,8 +206,7 @@
             <figcaption>
               Progressive protection keeps most operations on a fast path,
               while difficult cases escalate to slower full-strength processing.
-              Temporal clustering can create backlog even when average
-              escalation frequency is unchanged.
+              The request sequences are schematic rather than matched-rate simulation traces. The quantitative experiments hold the long-run escalation probability fixed while varying temporal concentration.
             </figcaption>
           </figure>
 
@@ -233,12 +232,18 @@
           </p>
 
           <p>
-            The same model also yields an analytical backlog tail-decay rate.
-            Greater burst persistence lowers that rate, meaning that large
-            backlogs become more likely even though the average escalation
-            probability is unchanged.
+            Applying established queue-tail theory to the two-state Markov model, I calculate the asymptotic backlog tail-decay rate from the largest eigenvalue of an exponentially tilted transition matrix. When the two states differ, greater burst persistence lowers this rate in the tested model. Large backlogs thus become more likely even though average demand is unchanged.
           </p>
 
+          <p>
+            The asymptotic rate predicts the long-backlog slope, not the exact probability of missing a finite deadline. In four full-budget simulation cases, the empirical decay rates differ from their analytical counterparts by 1.9%, 4.0%, 12.0%, and 9.3%, respectively. Both retain the same ordering across the tested burst settings.
+          </p>
+          <figure class="research-figure">
+            <a href="assets/burst-aware/tail-slope-validation.png" target="_blank" rel="noopener" aria-label="Open figure at full size">
+              <img src="assets/burst-aware/tail-slope-validation.png" alt="Four empirical backlog survival curves compared with analytical tail-decay slopes">
+            </a>
+            <figcaption>Figure 3. The empirical fits retain the predicted ordering; the fitted slopes depend on the finite-sample threshold range. The theoretical lines are anchored for visual comparison.</figcaption>
+          </figure>
           <div class="insight-box">
             <span>Why this matters</span>
             <p>
@@ -259,11 +264,10 @@
           </h2>
 
           <p>
-            At the same average escalation probability, stronger and more
-            persistent bursts push the required full-strength capability upward.
-            Across tested tail-violation targets from 10<sup>−4</sup> to
-            10<sup>−2</sup>, the severe-persistent case requires about
-            <strong>1.9×–2.8×</strong> the capability of iid escalation.
+            In the fixed-mean experiment, requests arrive at regular intervals and 10% escalate on average. With a deadline-violation target of one in 1,000, the estimated normalized full-strength processing rate rises from 0.441 under independent escalation to 0.983 under severe persistent bursts, about <strong>2.2×</strong> the capacity for the same average demand.
+          </p>
+          <p>
+            Across tested tail-violation targets from 10<sup>−4</sup> to 10<sup>−2</sup>, the severe-persistent case requires about <strong>1.9×–2.8×</strong> the capacity of independent and identically distributed (iid) escalation. These are simulation estimates for the specified model, not universal hardware provisioning ratios.
           </p>
 
           <div class="insight-box">
@@ -308,7 +312,7 @@
           <p>
             I therefore tested an alternative model in which degraded requests
             remain responsive to additional fast-path effort. The flattening
-            largely disappears. A separate diminishing-returns tradeoff also
+            largely disappears, indicating that this earlier result depends on the protection model. A separate diminishing-returns tradeoff also
             changes the location and shape of the low-capability operating
             region.
           </p>
@@ -323,6 +327,41 @@
             </p>
           </div>
 
+          <figure class="research-figure">
+            <a href="assets/burst-aware/responsive-degradation.png" target="_blank" rel="noopener" aria-label="Open figure at full size">
+              <img src="assets/burst-aware/responsive-degradation.png" alt="Required fallback processing rate for alternative degradation models with responsive fast-path effort">
+            </a>
+            <figcaption>Figure 7. Allowing degraded requests to respond to additional fast-path effort changes the co-design frontier.</figcaption>
+          </figure>
+
+        </section>
+
+        <section>
+          <p class="eyebrow">CONDITIONAL CONCURRENCY</p>
+          <h2>Can useful recovery work begin before escalation is confirmed?</h2>
+          <p>
+            The sequential architecture waits for the fast-path result before beginning full-strength processing. I explore an alternative: launch selected recovery work early, reuse it if the request escalates, and cancel it if preliminary protection succeeds. The challenge is to gain useful overlap without crowding out confirmed recovery requests or wasting too much processing.
+          </p>
+          <p>
+            A small pilot with synthetic Poisson arrivals compares two fixed scheduling heuristics against sequential execution. At a normalized fast-path time of 0.5, the deadline-window policy reduces estimated capacity by 1.96% for independent escalations; the risk-plus-overlap policy reduces it by 2.71% under severe bursts. These are means across three paired traces, not optimized or statistically precise performance guarantees.
+          </p>
+          <figure class="research-figure">
+            <a href="assets/burst-aware/conditional-concurrency.png" target="_blank" rel="noopener" aria-label="Open figure at full size">
+              <img src="assets/burst-aware/conditional-concurrency.png" alt="Estimated capacity savings for conditional-concurrency policies, with observed ranges across three traces">
+            </a>
+            <figcaption>Figure 10. Selected policies show modest, conditional gains. Whiskers show the observed range across three paired traces, not confidence intervals.</figcaption>
+          </figure>
+          <p>
+            Predicting an escalation does not guarantee that processing time is available to overlap it. A diagnostic setting near exhaustion of the fast-path deadline budget produced highly variable apparent savings and is excluded from the primary comparison, but retained in the paper and data. The pilot does not eliminate the burstiness penalty.
+          </p>
+        </section>
+
+        <section>
+          <p class="eyebrow">SCOPE</p>
+          <h2>What remains open?</h2>
+          <p>
+            The study uses a synthetic two-state environment and deterministic fallback service, not calibrated hardware traces. Variable arrivals add fast-path queueing, and the regular-arrival no-backlog guarantee no longer applies. Measuring actual escalation patterns, allowing parallel recovery resources, and testing the speculative policies under model mismatch are natural next steps. The work does not propose a new general queueing theorem or claim measured hardware performance.
+          </p>
         </section>
 
         <section>
@@ -330,21 +369,15 @@
           <p class="eyebrow">REPRODUCIBILITY</p>
 
           <h2>
-            The analysis can be rerun from the public code and archived outputs.
+            Validation and reproducibility.
           </h2>
 
           <p>
-            The public repository includes the queue simulator, analytical
-            helpers, validation checks, parameter sweeps, figure-generation
-            scripts, and the archived CSV outputs used for the current
-            manuscript.
+            The research package includes the queue simulator, analytical helpers, parameter sweeps, figure-generation scripts, original archived CSVs and fresh reproduction results. The main-study simulator passed 20 implementation checks; the conditional-concurrency pilot passed 17 checks.
           </p>
 
           <p>
-            A short smoke-test mode checks the full pipeline quickly, while the
-            manuscript-budget mode reruns the longer Monte Carlo experiments.
-            The archived outputs also reproduce the current figures without
-            repeating those simulations.
+            A short run checks the main pipeline, while manuscript-budget runs repeat the longer experiments. Fresh full-budget results support the primary provisioning conclusions, although some numerical estimates differ slightly from the original archives. All 63 archived pilot records reproduced numerically using the original seeds. This is a reproducibility check, not an independent statistical replication with new seeds.
           </p>
 
           <a

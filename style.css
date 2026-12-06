@@ -732,3 +732,9 @@ footer p {
     padding-top: 60px;
   }
 }
+
+/* Small accessibility adjustments; original layout and palette retained. */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+#research, #about { scroll-margin-top: 90px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+.research-figure a { display: block; }

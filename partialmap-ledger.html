@@ -11,7 +11,7 @@
     content="PartialMap Ledger: When Mathematical Agents May Reuse Tool Receipts — research by Gianna Zhang."
   >
 
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -133,7 +133,7 @@
 
           <p>
             Mathematical agents often reuse outputs from earlier tool calls.
-            Keeping the full transcript is safe but can be redundant; compressing
+            Keeping the full transcript preserves the available evidence but can be redundant; compressing
             that history is attractive, but it can discard relationships needed
             to justify what the agent does next.
           </p>
@@ -141,7 +141,7 @@
           <p>
             This project studies that problem in a deliberately transparent
             setting where a truthful tool implements one fixed but unknown linear
-            map and each call returns an input-output receipt.
+            map on a finite free module over the integers modulo n, and each call returns an input-output receipt.
           </p>
 
           <div class="insight-box">
@@ -222,9 +222,7 @@
           </div>
 
           <p>
-            Merge has its own exact overlap test. Universal invertibility
-            release is more surprising: it depends only on whether the history
-            covers the socle and on the induced map there. A stronger logical
+            Two reachable histories admit a shared completion exactly when their partial maps agree on the intersection of their domains. Universal invertibility is more surprising: it requires coverage of the socle (the submodule annihilated by the product of the distinct primes dividing n) and an invertible induced map on that submodule. A stronger logical
             permission can therefore require less retained information than
             exact future-receipt acceptance.
           </p>
@@ -250,9 +248,7 @@
           </p>
 
           <p>
-            The experiment is intentionally illustrative rather than a proof
-            of the theorem or an information-theoretic lower bound on every
-            possible compressed summary.
+            The zero-error ledger and replay results check implementation consistency against exact labels. The lossy methods are evaluated with specified learned decoders; their errors illustrate possible failure modes rather than information-theoretic lower bounds for every compression or decoder.
           </p>
 
           <figure class="research-figure">

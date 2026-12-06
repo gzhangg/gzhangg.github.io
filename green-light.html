@@ -11,7 +11,7 @@
     content="Green-Light Security for AI Computing — research by Gianna Zhang."
   >
 
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=4">
 </head>
 
 <body>
@@ -177,7 +177,7 @@
             error-correction parity to a lower-cost off-path tier.
             Normal reads remain on the fast path. If verification
             fails, the system retrieves parity and invokes stronger
-            correction.
+            correction. Data is accepted only after integrity verification succeeds following correction.
           </p>
 
           <div class="insight-box">
@@ -204,11 +204,11 @@
           </h2>
 
           <p>
-            Larger protection domains amortize MAC and ECC metadata
+            Larger protection domains amortize message authentication code (MAC) and error-correcting code (ECC) metadata
             over more user data, lowering steady protection overhead.
             But larger blocks also contain more bits and therefore
             increase the probability that a read invokes the expensive
-            correction path.
+            correction path under the independent-bit-error assumption.
           </p>
 
           <p>
@@ -233,9 +233,7 @@
 
           <p>
             A Raspberry Pi 5 represents the fast memory tier and
-            performs local integrity checks. An ESP32 represents the
-            off-path reliability tier and is contacted only when
-            correction is triggered.
+            performs local integrity checks. An ESP32 represents the off-path reliability tier and is contacted when a simulated integrity failure triggers correction. Measured local verification, software decoding and remote communication latencies are used in the emulation; some component timings are rescaled to model the intended architecture. The prototype is not an implementation of an HBM memory controller.
           </p>
 
           <figure class="research-figure">
@@ -264,10 +262,7 @@
           </h2>
 
           <p>
-            Across the analytical model, simulation, and prototype,
-            the work shows that a tiered protection architecture can
-            reduce steady protection overhead while reserving
-            expensive correction for uncommon fault events.
+            The analytical model and simulations identify configurations in which tiered protection reduces steady overhead while reserving expensive correction for uncommon fault events. Under the paper’s illustrative baseline and modeled operating conditions, the predicted throughput gain is approximately 1.38×. The prototype emulates the control flow and timing tradeoff; it does not measure this speedup on AI accelerator hardware.
           </p>
 
           <p>
