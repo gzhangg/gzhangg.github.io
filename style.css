@@ -741,25 +741,44 @@ footer p {
 
 .about {
   display: grid;
-  grid-template-columns: 1fr 2fr 240px;
-  align-items: center;
-  gap: 32px;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  column-gap: 60px;
+  row-gap: 10px;
+  align-items: start;
+}
+
+.about > div:first-child {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.about-text {
+  grid-column: 1;
+  grid-row: 2;
 }
 
 .about-photo {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  display: block;
   width: 100%;
-  aspect-ratio: 4 / 5;
-  object-fit: cover;
-  border-radius: 10px;
+  max-width: 220px;
+  height: auto;
+  border-radius: 8px;
+  align-self: center;
+  justify-self: center;
 }
 
 @media (max-width: 768px) {
   .about {
     grid-template-columns: 1fr;
+    gap: 20px;
   }
 
+  .about > div:first-child,
+  .about-text,
   .about-photo {
-    max-width: 240px;
-    margin: 0 auto;
+    grid-column: 1;
+    grid-row: auto;
   }
 }
